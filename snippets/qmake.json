@@ -1,0 +1,45 @@
+{
+  "Qt application": {
+    "prefix": "qapp",
+    "body": [
+      "TEMPLATE = app",
+      "TARGET = ${1:app}",
+      "QT += ${2:core gui}",
+      "SOURCES += ${3:main.cpp}",
+      "$0"
+    ],
+    "description": "Qt application"
+  },
+  "Include a .pri file": {
+    "prefix": "qinc",
+    "body": [
+      "include(${1:common.pri})$0"
+    ],
+    "description": "Include a .pri file"
+  },
+  "Conditional scope": {
+    "prefix": "qscope",
+    "body": [
+      "${1:win32} {",
+      "    $0",
+      "}"
+    ],
+    "description": "Conditional scope"
+  },
+  "Source list": {
+    "prefix": "qsrc",
+    "body": [
+      "SOURCES += \\",
+      "    ${1:main.cpp} \\",
+      "    ${2:file.cpp}$0"
+    ],
+    "description": "Source list"
+  },
+  "Recursive source search": {
+    "prefix": "qfiles",
+    "body": [
+      "SOURCES += \\$\\$files(\\$\\$PWD/${1:src}/*.cpp, true)$0"
+    ],
+    "description": "Recursive source search"
+  }
+}

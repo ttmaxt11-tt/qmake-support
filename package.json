@@ -1,0 +1,103 @@
+{
+  "name": "qmake-support",
+  "version": "1.0.0",
+  "displayName": "QMake Support",
+  "description": "QMake project tree, file management, navigation, diagnostics, formatting and completions",
+  "publisher": "local-qmake",
+  "author": "ttmaxt11-tt",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ttmaxt11-tt/qmake-support.git"
+  },
+  "homepage": "https://github.com/ttmaxt11-tt/qmake-support#readme",
+  "bugs": {
+    "url": "https://github.com/ttmaxt11-tt/qmake-support/issues"
+  },
+  "keywords": ["qmake", "Qt", "Qt5", "Qt6", "pro", "pri", "QML", "C++"],
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "scripts": {
+    "test": "node test/management.cjs && node test/quality.cjs && node test/providers.cjs && node test/check.cjs",
+    "package": "vsce package --no-dependencies"
+  },
+  "contributes": {
+    "views": {
+      "explorer": [{"id":"qmakeProjects","name":"QMake 工程","when":"qmakeSupport.hasProjects"}]
+    },
+    "viewsWelcome": [{"view":"qmakeProjects","contents":"打开包含 .pro 的受信任本地工程文件夹。"}],
+    "commands": [
+      {"command":"qmakeSupport.refresh","title":"QMake 重新扫描工程","icon":"$(refresh)"},
+      {"command":"qmakeSupport.add","title":"添加现有文件或子工程…","icon":"$(add)"},
+      {"command":"qmakeSupport.remove","title":"移除工程引用（保留文件）"},
+      {"command":"qmakeSupport.rule","title":"定位自动匹配规则"}
+    ],
+    "menus": {
+      "view/title":[{"command":"qmakeSupport.refresh","when":"view == qmakeProjects","group":"navigation"}],
+      "view/item/context":[
+        {"command":"qmakeSupport.add","when":"view == qmakeProjects && (viewItem == project || viewItem == childProject)","group":"navigation"},
+        {"command":"qmakeSupport.remove","when":"view == qmakeProjects && (viewItem == explicit || viewItem == childProject)"},
+        {"command":"qmakeSupport.rule","when":"view == qmakeProjects && viewItem == matched"}
+      ],
+      "commandPalette":[
+        {"command":"qmakeSupport.add","when":"false"},
+        {"command":"qmakeSupport.remove","when":"false"},
+        {"command":"qmakeSupport.rule","when":"false"}
+      ]
+    },
+    "configuration": {
+      "title": "QMake Support",
+      "properties": {
+        "qmakeSupport.qtRoot": {
+          "type": "string",
+          "scope": "resource",
+          "default": "",
+          "description": "Qt 套件根目录（包含 mkspecs）。留空时依次查找 QTDIR 和 PATH 中的 qmake。"
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "qmake",
+        "aliases": [
+          "QMake",
+          "qmake"
+        ],
+        "extensions": [
+          ".pro",
+          ".pri"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "qmake",
+        "scopeName": "source.qmake",
+        "path": "./syntaxes/qmake.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "qmake",
+        "path": "./snippets/qmake.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
+  },
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:qmake",
+    "onView:qmakeProjects",
+    "workspaceContains:**/*.pro"
+  ]
+}

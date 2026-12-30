@@ -1,0 +1,91 @@
+{
+  "scopeName": "source.qmake",
+  "patterns": [
+    {
+      "name": "comment.line.number-sign.qmake",
+      "match": "#.*$"
+    },
+    {
+      "name": "constant.character.escape.qmake",
+      "match": "\\\\(?:[\\\\'\"]|[ \\t]*$)"
+    },
+    {
+      "name": "support.function.qmake",
+      "match": "\\$\\$[\\w.]+(?=\\()"
+    },
+    {
+      "name": "variable.other.qmake",
+      "match": "\\$\\$(?:\\{[\\w.]+\\}|\\[[\\w./]+\\]|\\([\\w.]+\\)|[\\w.]+)|\\$\\([\\w.]+\\)"
+    },
+    {
+      "name": "string.quoted.double.qmake",
+      "begin": "\"",
+      "end": "\"|(?<!\\\\)$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.qmake",
+          "match": "\\\\(?:[\\\\'\"]|[ \\t]*$)"
+        },
+        {
+          "name": "support.function.qmake",
+          "match": "\\$\\$[\\w.]+(?=\\()"
+        },
+        {
+          "name": "variable.other.qmake",
+          "match": "\\$\\$(?:\\{[\\w.]+\\}|\\[[\\w./]+\\]|\\([\\w.]+\\)|[\\w.]+)|\\$\\([\\w.]+\\)"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.qmake",
+      "begin": "'",
+      "end": "'|(?<!\\\\)$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.qmake",
+          "match": "\\\\(?:[\\\\'\"]|[ \\t]*$)"
+        },
+        {
+          "name": "support.function.qmake",
+          "match": "\\$\\$[\\w.]+(?=\\()"
+        },
+        {
+          "name": "variable.other.qmake",
+          "match": "\\$\\$(?:\\{[\\w.]+\\}|\\[[\\w./]+\\]|\\([\\w.]+\\)|[\\w.]+)|\\$\\([\\w.]+\\)"
+        }
+      ]
+    },
+    {
+      "name": "support.function.qmake",
+      "match": "\\b\\w+(?=\\s*\\()"
+    },
+    {
+      "name": "support.variable.qmake",
+      "match": "\\b(?:QT|CONFIG|TARGET|TEMPLATE|SOURCES|HEADERS|FORMS|RESOURCES|INCLUDEPATH|DEPENDPATH|DEFINES|LIBS|DESTDIR|SUBDIRS|TRANSLATIONS|QML_IMPORT_PATH|QML_DESIGNER_IMPORT_PATH|QMAKE_\\w+|OBJECTS_DIR|MOC_DIR|UI_DIR|RCC_DIR|DISTFILES|INSTALLS)\\b"
+    },
+    {
+      "name": "variable.other.assignment.qmake",
+      "match": "\\b[\\w.]+(?=\\s*[-+*~]?=)"
+    },
+    {
+      "name": "keyword.control.qmake",
+      "match": "\\b(?:win32|unix|macx|linux|android|ios|else|debug|release|msvc|mingw)\\b"
+    },
+    {
+      "name": "constant.language.qmake",
+      "match": "\\b(?:true|false)\\b"
+    },
+    {
+      "name": "keyword.operator.qmake",
+      "match": "[-+*~]?=|[!:|]"
+    },
+    {
+      "name": "punctuation.section.qmake",
+      "match": "[{}()]"
+    },
+    {
+      "name": "string.unquoted.path.qmake",
+      "match": "(?:[\\w.-]+/|/)[\\w./*?-]+|[\\w.-]+\\.(?:pri|cpp|h|qml|qrc|ui|pro)\\b"
+    }
+  ]
+}

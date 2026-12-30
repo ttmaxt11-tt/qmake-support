@@ -1,0 +1,15 @@
+node_modules/**
+test/**
+*.vsix
+*.py
+package-lock.json
+.gitignore
+.github/**
+docs/**
+examples/**
+CONTRIBUTING.md
+.gitattributes
+.vscode-test/**
+.vscode/**
+.env*
+*.log
