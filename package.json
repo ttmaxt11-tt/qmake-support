@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "displayName": "QMake Support",
   "description": "QMake project tree, file management, navigation, diagnostics, formatting and completions",
-  "publisher": "local-qmake",
+  "publisher": "ttmaxt11-tt",
   "author": "ttmaxt11-tt",
   "license": "MIT",
   "repository": {
